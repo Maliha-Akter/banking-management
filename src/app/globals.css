@@ -1,8 +1,16 @@
 @import "tailwindcss";
+@import "@heroui/styles";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+html.dark {
+  --background: #020617;
+  --foreground: #f1f5f9;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -12,15 +20,89 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Finova Design Tokens & Smooth Reduced-Motion-Safe Animations */
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+@keyframes finova-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes finova-float-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes finova-toast-cycle {
+  0%, 12% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  22%, 78% {
+    opacity: 1;
+    transform: translate3d(0, 0px, 0);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes finova-draw-line {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-finova-float {
+  animation: finova-float 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-finova-float-reverse {
+  animation: finova-float-reverse 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-finova-toast {
+  animation: finova-toast-cycle 6.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-finova-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: finova-draw-line 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-finova-float,
+  .animate-finova-float-reverse,
+  .animate-finova-toast,
+  .animate-finova-draw {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
