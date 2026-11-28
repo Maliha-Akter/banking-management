@@ -192,4 +192,6 @@ Open `http://localhost:3000` in your browser.
 | **Bank Staff** | `mukti@gmail.com` | `muktiMUKTI123` | `—` |
 | **Customer (Verified)** | `mominul@gmail.com` | `mominulMOMINUL123` | `123456` |
 
-*(Update the credentials above with the actual seeded accounts in your `finova_db` database before submission.)*
+## 14. Backend GitHub Repository
+
+[Banking Management Backend](https://github.com/Maliha-Akter/banking-management-backend)
