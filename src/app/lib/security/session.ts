@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth, type User } from "../auth";
+import { getAuth, type User } from "../auth";
 
 export type UserRole = "admin" | "staff" | "customer";
 
@@ -12,6 +12,7 @@ function normalizeRole(rawRole?: string | null): UserRole {
 }
 
 export const getUserSession = async (): Promise<User | null> => {
+  const auth = await getAuth();
   const session = await auth.api.getSession({
     headers: await headers(),
   });

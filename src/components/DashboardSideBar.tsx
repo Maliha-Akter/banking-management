@@ -315,8 +315,10 @@ export default function DashboardSideBar() {
 
   return (
     <>
-      {/* Desktop Fixed Sidebar */}
-      <aside className="hidden lg:flex h-full">{renderSidebarBody()}</aside>
+      {/* Desktop Sticky Sidebar */}
+      <aside className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:shrink-0">
+        {renderSidebarBody()}
+      </aside>
 
       {/* Mobile Drawer Trigger */}
       <button

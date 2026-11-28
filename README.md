@@ -188,8 +188,8 @@ Open `http://localhost:3000` in your browser.
 
 | Role | Email | Password | Transaction PIN |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `admin@finova.bank` | `<set-your-demo-admin-password>` | `—` |
-| **Bank Staff** | `staff@finova.bank` | `<set-your-demo-staff-password>` | `—` |
-| **Customer (Verified)** | `customer@finova.bank` | `<set-your-demo-customer-password>` | `1234` |
+| **Admin** | `karina@gmail.com` | `karinaKARINA123` | `—` |
+| **Bank Staff** | `mukti@gmail.com` | `muktiMUKTI123` | `—` |
+| **Customer (Verified)** | `mominul@gmail.com` | `mominulMOMINUL123` | `09876` |
 
 *(Update the credentials above with the actual seeded accounts in your `finova_db` database before submission.)*

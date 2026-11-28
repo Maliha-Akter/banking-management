@@ -64,11 +64,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   }
 
   return (
-    <div className="h-screen flex bg-[#EFF6F3] dark:bg-slate-950 text-[#1B2330] dark:text-slate-100 overflow-hidden transition-colors">
+    <div className="min-h-screen flex bg-[#EFF6F3] dark:bg-slate-950 text-[#1B2330] dark:text-slate-100 transition-colors">
       <DashboardSideBar />
 
-      <div className="flex-1 overflow-y-auto">
-        <div className="px-6 py-10 max-w-5xl w-full mx-auto">{children}</div>
+      <div className="flex-1 min-w-0">
+        <div className="px-4 py-6 sm:px-6 sm:py-8 max-w-5xl w-full mx-auto">
+          {children}
+        </div>
       </div>
     </div>
   );

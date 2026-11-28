@@ -4,8 +4,13 @@ import { createAuthClient } from "better-auth/react";
 export type UserRole = "admin" | "staff" | "customer";
 export type AccountStatus = "active" | "deactivated" | "blocked";
 
+const fallbackAppUrl = (
+  process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+).replace(/\/+$/, "");
+
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  baseURL:
+    typeof window !== "undefined" ? window.location.origin : fallbackAppUrl,
   plugins: [jwtClient()],
 });
 
