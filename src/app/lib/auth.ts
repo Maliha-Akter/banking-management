@@ -29,8 +29,10 @@ const trustedOrigins = Array.from(
   new Set(
     [
       baseURL,
+      process.env.BETTER_AUTH_URL?.replace(/\/+$/, ""),
       process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, ""),
       process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+      "https://banking-management-ruby.vercel.app",
       "http://localhost:3000",
     ].filter((origin): origin is string => Boolean(origin))
   )
@@ -135,6 +137,23 @@ function createAuthInstance(db: Db) {
             };
           },
         },
+        update: {
+          before: async (user) => {
+            // Never store oversized base64 data URIs on Better-Auth's `user` table
+            if (
+              typeof user.image === "string" &&
+              (user.image.trim().startsWith("data:") || user.image.length > 2048)
+            ) {
+              return {
+                data: {
+                  ...user,
+                  image: undefined,
+                },
+              };
+            }
+            return { data: user };
+          },
+        },
       },
       session: {
         create: {
@@ -167,7 +186,27 @@ function createAuthInstance(db: Db) {
       expiresIn: 60 * 60 * 24, // 1 day in seconds
     },
 
-    plugins: [jwt()],
+    plugins: [
+      jwt({
+        jwt: {
+          // Keep JWTs compact (~300 bytes) so Vercel never returns 494 on Bearer headers
+          definePayload: ({ user }) => {
+            const typedUser = user as {
+              id: string;
+              email?: string;
+              role?: string;
+              status?: string;
+            };
+            return {
+              id: typedUser.id,
+              email: typedUser.email,
+              role: typedUser.role ?? "customer",
+              status: typedUser.status ?? "active",
+            };
+          },
+        },
+      }),
+    ],
   });
 }
 
